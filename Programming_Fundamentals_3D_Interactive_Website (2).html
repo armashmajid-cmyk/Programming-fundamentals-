@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Fundamentals | Interactive 3D Learning Studio</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--text:#eaf2ff;--muted:#9fb1c9;--cyan:#5ee7f2;--blue:#6c9cff;--purple:#b59aff;--green:#67e6ae;--orange:#ffbd70;--line:#263b57}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 75% -10%,#18385b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.65 Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #34506e;background:#1b3451;color:var(--text);padding:9px 14px;border-radius:10px}button:hover{border-color:var(--cyan);background:#234465}button.primary{background:linear-gradient(110deg,#267a9a,#445fc0);border:0}.wrap{max-width:1200px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:#08111feF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.top{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}nav{display:flex;gap:16px;overflow:auto}nav a{color:var(--muted);text-decoration:none;white-space:nowrap;font-size:13px}nav a:hover{color:var(--cyan)}
+.hero{padding:60px 0 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:12px 0}.gradient{background:linear-gradient(90deg,#67e6ef,#a9a1ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:650px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.scene{height:330px;border:1px solid #294663;border-radius:22px;overflow:hidden;background:radial-gradient(circle,#19395a,#0b1727 70%);position:relative}.scene canvas{width:100%;height:100%;display:block}.scene-tag{position:absolute;bottom:12px;left:14px;color:#b9d8ee;font-size:11px;pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 42px}.stat,.card,.lesson,.tool{background:linear-gradient(145deg,#122239,#0e1b2d);border:1px solid var(--line);border-radius:16px;padding:18px}.stat b{display:block;font-size:25px;color:var(--cyan)}.stat span{color:var(--muted);font-size:12px}
+section{padding:32px 0;scroll-margin-top:82px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.section-head h2{font-size:27px;margin:3px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{transition:.2s}.card:hover{transform:translateY(-3px);border-color:#4c7899}.card .num{font-size:12px;color:var(--cyan);font-weight:800}.card h3{margin:7px 0}.card p{color:var(--muted);font-size:13px}.card a{color:var(--cyan);text-decoration:none;font-weight:700}
+.lesson{margin:14px 0;padding:22px}.lesson h3{margin:0 0 8px}.lesson p,.lesson li{color:#c1cee0}.lesson code,.inline{background:#07101c;border:1px solid #233a54;border-radius:5px;padding:2px 6px;color:#9be9ef}.code{background:#050b14;border:1px solid #253b56;border-radius:12px;padding:15px;overflow:auto;color:#c4e5ff;font:13px/1.65 Consolas,monospace;white-space:pre}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.tool{margin:12px 0}.tool h3{margin-top:0}.muted{color:var(--muted)}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.output{background:#07101c;border:1px solid #263d58;padding:12px;border-radius:10px;min-height:44px;color:#a8edce;white-space:pre-wrap}.bars{height:190px;display:flex;align-items:end;gap:7px;padding:12px;background:#091423;border-radius:12px}.bar{flex:1;min-width:15px;background:linear-gradient(#66e6ef,#4673ce);border-radius:6px 6px 2px 2px;display:flex;align-items:start;justify-content:center;color:#07111f;font-size:11px;font-weight:800;padding-top:5px;transition:height .25s}.bar.active{background:linear-gradient(#ffc47d,#ef6d8d)}.matrix{display:grid;gap:5px;max-width:360px}.cell{width:48px;height:42px;text-align:center;border-radius:7px;border:1px solid #35516d;background:#071321;color:var(--text)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab.active{background:#245a78;border-color:var(--cyan)}.quiz-q{padding:12px;border:1px solid var(--line);border-radius:12px;margin:10px 0}.quiz-q label{display:block;padding:5px;color:#c9d6e8;cursor:pointer}.correct{color:var(--green)}.wrong{color:#ff9b9b}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.pill{display:inline-block;border:1px solid #31516e;border-radius:99px;padding:3px 9px;color:#a9dce9;font-size:11px;margin:3px}
+input,select{background:#071321;color:var(--text);border:1px solid #35516d;border-radius:8px;padding:9px;max-width:100%}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:38px}.scene{height:260px}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}nav{max-width:55vw}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.section-head{display:block}.top{height:auto;min-height:62px;flex-wrap:wrap;padding:10px 0}.hero h1{font-size:38px}.scene{height:230px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand">CODE<span>VERSE</span> <small style="color:#91a7c2;font-weight:500">/ PF Studio</small></div><nav><a href="#roadmap">Roadmap</a><a href="#notes">Notes</a><a href="#visual-labs">3D & Labs</a><a href="#practice">Practice</a><a href="#quiz">Quiz</a></nav></div></header>
+<main class="wrap">
+<div class="hero">
+ <div><div class="eyebrow">BSAI · Semester 1 · C++ Learning Hub</div><h1>Understand code.<br><span class="gradient">See how it works.</span></h1><p>A complete beginner-friendly Programming Fundamentals studio. Learn concepts, explore interactive visualizers, practise C++ programs, and test your understanding — one concept at a time.</p><div class="hero-actions"><a href="#notes"><button class="primary">Start learning ↓</button></a><a href="#visual-labs"><button>Explore interactive labs</button></a></div><div style="margin-top:16px"><span class="pill">Functions</span><span class="pill">Sorting</span><span class="pill">Strings</span><span class="pill">2D Arrays</span><span class="pill">Debugging</span><span class="pill">AI Basics</span></div></div>
+ <div class="scene" id="hero3d"><div class="scene-tag">INTERACTIVE 3D CODE OBJECT · DRAG TO ROTATE</div></div>
+</div>
+<div class="stats"><div class="stat"><b>6</b><span>Core syllabus modules</span></div><div class="stat"><b>10+</b><span>Interactive activities</span></div><div class="stat"><b>25+</b><span>Practice prompts</span></div><div class="stat"><b>100%</b><span>Beginner focused</span></div></div>
+<section id="roadmap"><div class="section-head"><div><div class="eyebrow">Learning path</div><h2>Your programming roadmap</h2><p>Follow the modules in order. Each one builds on the previous skill.</p></div></div>
+<div class="grid">
+<div class="card"><div class="num">01 · FOUNDATIONS</div><h3>Functions</h3><p>Break a large problem into reusable, named blocks of code.</p><a href="#functions">Open notes →</a></div>
+<div class="card"><div class="num">02 · ALGORITHMS</div><h3>Sorting</h3><p>Understand how algorithms arrange data step by step.</p><a href="#sorting">Open notes →</a></div>
+<div class="card"><div class="num">03 · TEXT DATA</div><h3>Strings</h3><p>Store, inspect, compare and transform text.</p><a href="#strings">Open notes →</a></div>
+<div class="card"><div class="num">04 · DATA STRUCTURE</div><h3>2D Arrays</h3><p>Work with rows, columns, matrices and nested loops.</p><a href="#arrays">Open notes →</a></div>
+<div class="card"><div class="num">05 · CODE QUALITY</div><h3>Debugging & Errors</h3><p>Find mistakes, validate input and handle exceptions.</p><a href="#debugging">Open notes →</a></div>
+<div class="card"><div class="num">06 · APPLICATION</div><h3>AI with C++</h3><p>Explore simple rule-based decisions and recommendations.</p><a href="#ai">Open notes →</a></div>
+</div></section>
+<section id="notes"><div class="eyebrow">Study notes</div><h2>Concepts explained simply</h2>
+<article class="lesson" id="functions"><h3>01. Functions in C++</h3><p><b>Definition:</b> A function is a named block of code that performs a particular task. It helps us reuse code, organise a program and make testing easier.</p><p><b>Basic syntax</b></p><pre class="code">returnType functionName(parameters) {
+    // statements
+    return value;
+}
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    cout &lt;&lt; add(4, 5); // 9
+}</pre><ul><li><b>Declaration / prototype:</b> tells the compiler the function name, return type and parameters.</li><li><b>Definition:</b> contains the statements that do the work.</li><li><b>Function call:</b> runs the function.</li><li><b>Parameter:</b> variable in the function definition; <b>argument:</b> actual value passed in a call.</li><li><b>Void function:</b> returns no value. <b>Value-returning function:</b> sends a result back.</li><li><b>Pass by value:</b> function receives a copy. <b>Pass by reference:</b> function can change the original variable using <code>&amp;</code>.</li><li><b>Overloading:</b> same function name with different parameter lists.</li><li><b>Recursion:</b> a function calls itself; it must have a base case to stop.</li></ul><p><b>When to use:</b> when a task repeats or a program can be divided into smaller tasks. Avoid making tiny functions that hide a simple one-line operation without improving clarity.</p></article>
+<article class="lesson" id="sorting"><h3>02. Sorting Algorithms</h3><p><b>Definition:</b> Sorting arranges data in a particular order, such as ascending (small to large) or descending (large to small).</p><ul><li><b>Bubble Sort:</b> compare neighbouring values and swap them if they are in the wrong order. Large values gradually move to the end.</li><li><b>Selection Sort:</b> find the smallest remaining value and place it at the next correct position.</li><li><b>Insertion Sort:</b> take the next value and insert it into its correct place in the already-sorted left portion.</li></ul><pre class="code"> // Bubble Sort (ascending)
+for (int i = 0; i &lt; n - 1; i++) {
+    for (int j = 0; j &lt; n - i - 1; j++) {
+        if (a[j] &gt; a[j + 1]) {
+            int temp = a[j];
+            a[j] = a[j + 1];
+            a[j + 1] = temp;
+        }
+    }
+}</pre><p><b>Complexity:</b> Bubble, Selection and Insertion Sort take O(n²) time in their typical/worst cases. Insertion Sort can be efficient for small or nearly sorted lists. Sorting is useful for rankings, reports and searching workflows.</p></article>
+<article class="lesson" id="strings"><h3>03. Strings in C++</h3><p><b>Definition:</b> A string is a sequence of characters used to store text. In modern C++, use <code>string</code> from the <code>&lt;string&gt;</code> library.</p><pre class="code">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name;
+    getline(cin, name);       // reads spaces too
+    cout &lt;&lt; name.length();   // number of characters
+    cout &lt;&lt; name[0];         // first character
+}</pre><ul><li><code>length()</code> / <code>size()</code>: number of characters.</li><li><code>+</code> or <code>append()</code>: join strings.</li><li><code>at(i)</code> or <code>[i]</code>: access a character (valid index required).</li><li><code>find()</code>: search for text; <code>substr()</code>: extract a part.</li><li><code>getline(cin, s)</code>: reads a full line including spaces. <code>cin &gt;&gt; s</code> stops at whitespace.</li></ul><p><b>Palindrome:</b> text that reads the same forward and backward, e.g. “level”. Decide whether your program should ignore spaces and letter case.</p></article>
+<article class="lesson" id="arrays"><h3>04. Two-Dimensional Arrays</h3><p><b>Definition:</b> A 2D array stores values in rows and columns, like a table or matrix. Indexes start at zero.</p><pre class="code">int marks[2][3] = {
+    {70, 80, 90},
+    {65, 75, 85}
+};
+cout &lt;&lt; marks[1][2]; // 85
+
+for (int r = 0; r &lt; 2; r++) {
+    for (int c = 0; c &lt; 3; c++) {
+        cout &lt;&lt; marks[r][c] &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+}</pre><ul><li>Outer loop usually controls rows; inner loop controls columns.</li><li><b>Matrix addition/subtraction:</b> matrices must have the same dimensions.</li><li><b>Transpose:</b> swap rows and columns; element at [r][c] moves to [c][r].</li><li><b>Matrix multiplication:</b> columns in the first matrix must equal rows in the second.</li><li><b>Main diagonal:</b> elements where row index equals column index.</li></ul></article>
+<article class="lesson" id="debugging"><h3>05. Debugging and Error Handling</h3><p><b>Debugging</b> is the process of finding, understanding and fixing defects in a program.</p><ul><li><b>Syntax error:</b> breaks C++ grammar, e.g. missing semicolon.</li><li><b>Runtime error:</b> happens while the program runs, e.g. invalid memory access.</li><li><b>Logical error:</b> program runs but produces the wrong answer, e.g. using subtraction instead of addition.</li><li><b>Input validation:</b> check that user input is within an acceptable range.</li><li><b>Exception handling:</b> use <code>try</code>, <code>throw</code> and <code>catch</code> to respond to exceptional situations.</li></ul><pre class="code">try {
+    if (denominator == 0)
+        throw "Cannot divide by zero";
+    cout &lt;&lt; numerator / denominator;
+}
+catch (const char* message) {
+    cout &lt;&lt; message;
+}</pre><p><b>Debugging method:</b> reproduce the issue → read the error → inspect variables → trace the logic → fix one cause → test normal and edge cases.</p></article>
+<article class="lesson" id="ai"><h3>06. Introduction to AI through C++</h3><p><b>Artificial Intelligence (AI)</b> is a broad field focused on building systems that perform tasks associated with intelligent behaviour, such as recognising patterns, making predictions or choosing actions.</p><ul><li><b>Rule-based system:</b> follows human-written IF/ELSE rules.</li><li><b>Classification:</b> assigns an input to a category, such as positive/negative or a grade band.</li><li><b>Recommendation:</b> suggests an item based on simple conditions or preferences.</li><li><b>Machine Learning:</b> a subfield of AI where a model learns patterns from data. A few hard-coded IF statements are not machine learning.</li></ul><pre class="code">int score = 82;
+if (score &gt;= 80)
+    cout &lt;&lt; "High performance";
+else if (score &gt;= 50)
+    cout &lt;&lt; "Pass";
+else
+    cout &lt;&lt; "Needs improvement";</pre><p><b>Important:</b> this is a rule-based example, not a trained AI model. It demonstrates how a program can make a decision from input.</p></article>
+</section>
+<section id="visual-labs"><div class="eyebrow">Learn by doing</div><h2>Interactive visual labs</h2><p class="muted">Change the values and press the buttons. Watch how the underlying concept behaves.</p>
+<div class="two">
+<div class="tool"><h3>01 · Sorting visualizer</h3><p class="muted">Watch Bubble Sort compare adjacent bars and swap them into ascending order.</p><div class="controls"><button id="sortRandom">New values</button><button class="primary" id="sortRun">Run Bubble Sort</button><button id="sortStep">Next step</button></div><div class="bars" id="bars"></div><div class="output" id="sortStatus">Ready. Generate values or run the sort.</div></div>
+<div class="tool"><h3>02 · Function call visualizer</h3><p class="muted">A function call adds a frame to the call stack. Returning removes it.</p><div class="controls"><button id="callFn" class="primary">Call function</button><button id="returnFn">Return</button><button id="resetStack">Reset</button></div><div id="stack" class="output">main()</div><p class="muted">Stack frames: <b id="stackCount">1</b></p></div>
+<div class="tool"><h3>03 · String explorer</h3><p class="muted">Enter text to inspect its characters and reverse it.</p><input id="stringInput" value="Hello C++" style="width:100%"><div class="controls"><button id="inspectString" class="primary">Analyse string</button></div><div id="stringResult" class="output">Your string details will appear here.</div></div>
+<div class="tool"><h3>04 · 2D matrix playground</h3><p class="muted">Edit the 3×3 matrix. Calculate its transpose or diagonal sum.</p><div id="matrix" class="matrix"></div><div class="controls"><button id="transpose" class="primary">Transpose</button><button id="diag">Main diagonal sum</button><button id="matrixReset">Reset</button></div><div id="matrixResult" class="output">Matrix ready.</div></div>
+<div class="tool"><h3>05 · Debugging detective</h3><p class="muted">Find the problem in this small C++ example.</p><pre class="code">int a = 10;
+int b = 0;
+cout &lt;&lt; a / b;</pre><select id="debugChoice" style="width:100%"><option value="">Choose the main issue…</option><option value="syntax">Syntax error</option><option value="runtime">Runtime error / division by zero</option><option value="logical">Logical error</option></select><div class="controls"><button id="debugCheck" class="primary">Check answer</button></div><div id="debugResult" class="output">Choose an answer to get feedback.</div></div>
+<div class="tool"><h3>06 · Rule-based AI chatbot</h3><p class="muted">Type a message. This demo uses simple rules, not a trained model.</p><div class="controls"><input id="chatInput" placeholder="Say hello or ask about C++" style="flex:1"><button id="chatSend" class="primary">Send</button></div><div id="chatOutput" class="output">Bot: Hello! Ask me about functions, sorting, strings or arrays.</div></div>
+</div>
+<div class="tool"><h3>Explore the 3D concept model</h3><p class="muted">Drag to rotate. Scroll to zoom. Select a concept to change the 3D object.</p><div class="controls"><button class="modelBtn" data-model="function">Function</button><button class="modelBtn" data-model="sorting">Sorting</button><button class="modelBtn" data-model="array">2D Array</button><button class="modelBtn" data-model="string">String</button></div><div class="scene" id="lab3d" style="height:320px"><div class="scene-tag" id="modelCaption">3D FUNCTION MODEL · INTERACTIVE</div></div></div>
+</section>
+<section id="practice"><div class="eyebrow">Build your skills</div><h2>Programming practice bank</h2><p class="muted">Try these yourself before checking solutions. Start with the ⭐ priority tasks.</p>
+<div class="grid">
+<div class="card"><h3>Functions</h3><ol><li>⭐ Write a function to calculate factorial.</li><li>⭐ Check whether a number is prime.</li><li>Swap two numbers using references.</li><li>Find the largest of three numbers.</li><li>Generate Fibonacci series using recursion.</li></ol></div>
+<div class="card"><h3>Sorting</h3><ol><li>⭐ Sort 10 numbers using Bubble Sort.</li><li>Sort marks in descending order.</li><li>Implement Selection Sort.</li><li>Implement Insertion Sort.</li><li>Count the number of swaps.</li></ol></div>
+<div class="card"><h3>Strings</h3><ol><li>⭐ Reverse a string.</li><li>⭐ Check whether a word is a palindrome.</li><li>Count vowels and consonants.</li><li>Count words in a sentence.</li><li>Convert lowercase letters to uppercase.</li></ol></div>
+<div class="card"><h3>2D Arrays</h3><ol><li>⭐ Add two 3×3 matrices.</li><li>⭐ Find transpose of a matrix.</li><li>Calculate each row's sum.</li><li>Find main diagonal sum.</li><li>Multiply two compatible matrices.</li></ol></div>
+<div class="card"><h3>Debugging</h3><ol><li>Fix a missing semicolon.</li><li>Prevent division by zero.</li><li>Validate marks from 0 to 100.</li><li>Correct a wrong formula.</li><li>Use try/throw/catch for invalid age.</li></ol></div>
+<div class="card"><h3>AI with C++</h3><ol><li>⭐ Build a rule-based chatbot.</li><li>Classify marks into grade bands.</li><li>Make a simple product recommender.</li><li>Classify a number as positive/negative/zero.</li><li>Explain why IF/ELSE rules are not ML.</li></ol></div>
+</div>
+</section>
+<section id="quiz"><div class="eyebrow">Check your understanding</div><h2>Quick knowledge check</h2><p class="muted">Choose one answer for each question, then submit.</p><div id="quizArea"></div><button class="primary" id="submitQuiz">Submit quiz</button> <button id="resetQuiz">Try again</button><div class="output" id="quizResult" style="margin-top:12px">Your score will appear here.</div></section>
+</main>
+<footer class="footer"><div class="wrap">CODEVERSE · Programming Fundamentals Learning Studio <span style="float:right">Learn · Visualise · Practise · Improve</span><p>Educational note: examples are simplified for learning. Compile and test C++ programs in your own compiler, and always check array bounds and input validity.</p></div></footer>
+<script>
+const questions=[
+["What is the main purpose of a function?",["To store only text","To perform a reusable task","To stop a program","To sort every array"],1],
+["Which sorting algorithm compares adjacent elements?",["Selection Sort","Insertion Sort","Bubble Sort","Binary Search"],2],
+["Which C++ function reads a complete line including spaces?",["cin >>","getline()","length()","find()"],1],
+["What does a 2D array represent?",["A single value","Rows and columns","Only characters","A function"],1],
+["A program runs but gives the wrong answer. This is usually a…",["Syntax error","Logical error","Compiler installation","Header file"],1],
+["Which keywords are used in C++ exception handling?",["if, else, for","try, throw, catch","cin, cout, endl","class, public, private"],1],
+["Are fixed IF/ELSE rules by themselves a trained machine-learning model?",["Yes","No"],1]
+];
+function renderQuiz(){const area=document.getElementById('quizArea');area.innerHTML='';questions.forEach((q,i)=>{let d=document.createElement('div');d.className='quiz-q';d.innerHTML=`<b>${i+1}. ${q[0]}</b>`+q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('');area.appendChild(d)})}renderQuiz();
+document.getElementById('submitQuiz').onclick=()=>{let score=0,answered=0;questions.forEach((q,i)=>{let a=document.querySelector(`input[name=q${i}]:checked`);if(a){answered++;if(+a.value===q[2])score++}});document.getElementById('quizResult').textContent=`You scored ${score}/${questions.length}. Answered: ${answered}/${questions.length}. ${score===questions.length?'Excellent work!': 'Review the notes for questions you missed, then try again.'}`};
+document.getElementById('resetQuiz').onclick=()=>{document.querySelectorAll('#quizArea input').forEach(x=>x.checked=false);document.getElementById('quizResult').textContent='Quiz reset. Give it another try.'};
+let values=[],steps=[],stepIndex=0;const bars=document.getElementById('bars');
+function newValues(){values=Array.from({length:10},()=>Math.floor(Math.random()*85)+15);steps=[];stepIndex=0;drawBars();document.getElementById('sortStatus').textContent='New values generated.'}
+function drawBars(active=[]){bars.innerHTML='';values.forEach((v,i)=>{let b=document.createElement('div');b.className='bar'+(active.includes(i)?' active':'');b.style.height=v+'%';b.textContent=v;bars.appendChild(b)})}
+function makeSteps(){let a=[...values];steps=[];for(let i=0;i<a.length-1;i++){for(let j=0;j<a.length-i-1;j++){let swapped=false;if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];swapped=true}steps.push({a:[...a],j,swap:swapped})}}}
+function nextSortStep(){if(!steps.length)makeSteps();if(stepIndex>=steps.length){document.getElementById('sortStatus').textContent='Sorting complete! Values are in ascending order.';return}let s=steps[stepIndex++];values=s.a;drawBars([s.j,s.j+1]);document.getElementById('sortStatus').textContent=`Step ${stepIndex}/${steps.length}: compare positions ${s.j} and ${s.j+1}. ${s.swap?'Swapped.':'No swap needed.'}`}
+document.getElementById('sortRandom').onclick=newValues;document.getElementById('sortStep').onclick=nextSortStep;document.getElementById('sortRun').onclick=()=>{if(!steps.length)makeSteps();while(stepIndex<steps.length){values=steps[stepIndex++].a}drawBars();document.getElementById('sortStatus').textContent='Sorting complete! Ascending order.'};newValues();
+let stack=['main()'];function renderStack(){document.getElementById('stack').innerHTML=stack.slice().reverse().map((x,i)=>`${i===0?'▶ ':'　'}${x}`).join('\n');document.getElementById('stackCount').textContent=stack.length}
+document.getElementById('callFn').onclick=()=>{stack.push('calculateTotal()');renderStack()};document.getElementById('returnFn').onclick=()=>{if(stack.length>1)stack.pop();renderStack()};document.getElementById('resetStack').onclick=()=>{stack=['main()'];renderStack()};renderStack();
+document.getElementById('inspectString').onclick=()=>{let s=document.getElementById('stringInput').value;let vowels=(s.match(/[aeiou]/gi)||[]).length;document.getElementById('stringResult').textContent=`Characters: ${s.length}\nVowels: ${vowels}\nReversed: ${[...s].reverse().join('')}\nPalindrome (case-insensitive, exact spaces): ${s.toLowerCase()===[...s.toLowerCase()].reverse().join('')?'Yes':'No'}`};
+const matrixEl=document.getElementById('matrix');function createMatrix(vals=[[1,2,3],[4,5,6],[7,8,9]]){matrixEl.innerHTML='';matrixEl.style.gridTemplateColumns='repeat(3,48px)';vals.flat().forEach(v=>{let x=document.createElement('input');x.className='cell';x.type='number';x.value=v;matrixEl.appendChild(x)})}function getMatrix(){return [...matrixEl.querySelectorAll('input')].map(x=>+x.value)}createMatrix();
+document.getElementById('transpose').onclick=()=>{let a=getMatrix(),t=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)t.push(a[c*3+r]);createMatrix([t.slice(0,3),t.slice(3,6),t.slice(6,9)]);document.getElementById('matrixResult').textContent='Transpose calculated: rows and columns have been exchanged.'};
+document.getElementById('diag').onclick=()=>{let a=getMatrix();document.getElementById('matrixResult').textContent='Main diagonal sum = '+(a[0]+a[4]+a[8])};
+document.getElementById('matrixReset').onclick=()=>{createMatrix();document.getElementById('matrixResult').textContent='Matrix reset.'};
+document.getElementById('debugCheck').onclick=()=>{let v=document.getElementById('debugChoice').value;document.getElementById('debugResult').textContent=v==='runtime'?'Correct! Dividing by zero is an invalid operation that causes a runtime problem. Add a check before division.':v?'Not quite. The key issue is division by zero, which is a runtime problem.':'Please choose an answer.'};
+document.getElementById('chatSend').onclick=()=>{let s=document.getElementById('chatInput').value.toLowerCase(),r='I am a simple rule-based bot. Ask about functions, sorting, strings or arrays.';if(s.includes('hello')||s.includes('hi'))r='Hello! What C++ topic are you learning today?';else if(s.includes('function'))r='A function is a reusable block of code that performs a task.';else if(s.includes('sort'))r='Bubble Sort compares adjacent values and swaps them when they are out of order.';else if(s.includes('string'))r='A string stores text. In C++, use getline() to read a full line with spaces.';else if(s.includes('array')||s.includes('matrix'))r='A 2D array stores values in rows and columns. Use nested loops to visit each element.';document.getElementById('chatOutput').textContent='You: '+document.getElementById('chatInput').value+'\nBot: '+r;document.getElementById('chatInput').value=''};
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+function setupScene(id,mode='function'){const el=document.getElementById(id);if(!el)return;const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1929);const camera=new THREE.PerspectiveCamera(45,el.clientWidth/el.clientHeight,.1,100);camera.position.set(5,4,7);const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(el.clientWidth,el.clientHeight);el.prepend(renderer.domElement);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;scene.add(new THREE.AmbientLight(0x9fcfff,1.5));let light=new THREE.PointLight(0x69e9ff,35);light.position.set(4,5,5);scene.add(light);let group=new THREE.Group();scene.add(group);
+function material(color){return new THREE.MeshStandardMaterial({color,metalness:.35,roughness:.28,emissive:color,emissiveIntensity:.12})}
+function build(kind){while(group.children.length){let o=group.children.pop();if(o.geometry)o.geometry.dispose()}if(kind==='function'){for(let i=0;i<3;i++){let m=new THREE.Mesh(new THREE.BoxGeometry(1.25,.55,.65),material([0x52dbe9,0x718cff,0xb18aff][i]));m.position.set(0,(1-i)*1.05,0);group.add(m)}let core=new THREE.Mesh(new THREE.SphereGeometry(.35,24,24),material(0x70f0bd));core.position.set(0,0,.65);group.add(core)}else if(kind==='sorting'){for(let i=0;i<7;i++){let h=.5+(i%4)*.45;let m=new THREE.Mesh(new THREE.BoxGeometry(.55,h,.55),material(i%2?0x6d9cff:0x56dfe7));m.position.set((i-3)*.7,h/2-1,0);group.add(m)}}else if(kind==='array'){for(let r=0;r<3;r++)for(let c=0;c<3;c++){let m=new THREE.Mesh(new THREE.BoxGeometry(.75,.65,.18),material((r+c)%2?0x6d9cff:0x5ee7df));m.position.set((c-1)*.85,(1-r)*.8,0);group.add(m)}}else{for(let i=0;i<8;i++){let m=new THREE.Mesh(new THREE.SphereGeometry(.28,20,20),material(i%2?0xb59aff:0x5ee7f2));m.position.set((i-3.5)*.68,Math.sin(i*.65)*.45,0);group.add(m)}}}
+build(mode);let clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();group.rotation.y+=.004;group.position.y=Math.sin(t)*.08;controls.update();renderer.render(scene,camera)}animate();const resize=()=>{camera.aspect=el.clientWidth/el.clientHeight;camera.updateProjectionMatrix();renderer.setSize(el.clientWidth,el.clientHeight)};new ResizeObserver(resize).observe(el);return k=>build(k)}
+const hero=setupScene('hero3d','function');const lab=setupScene('lab3d','function');document.querySelectorAll('.modelBtn').forEach(b=>b.onclick=()=>{let k=b.dataset.model;lab(k);document.getElementById('modelCaption').textContent=k.toUpperCase()+' MODEL · DRAG TO ROTATE'});
+</script>
+</body></html>
